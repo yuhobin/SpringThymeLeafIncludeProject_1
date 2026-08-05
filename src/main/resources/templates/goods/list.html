@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+.row {
+	margin: 0px auto;
+	width: 960px;
+}
+p {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+</style>
+</head>
+<body>
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-3" th:each="vo:${list}">
+				<a th:href="@{/goods/detail(no=${vo.no})}">
+					<div class="thumnail">
+						<img th:src="${vo.goods_poster}" style="width: 250px; height: 130px; object-fit:cover">
+						<p>[[${vo.goods_name}]]</p>
+					</div>
+				</a>
+			</div>
+		</div>
+		<div class="row text-center" style="margin-top: 10px">
+			<ul class="pagination">
+				<li th:if="${startPage>1}"><a th:href="@{/goods/list(page=${startPage-1})}">&laquo;</a></li>
+				<li th:each="i:${#numbers.sequence(startPage, endPage)}"
+					th:class="${curpage==i?'active':''}"
+				><a th:href="@{/goods/list(page=${i})}">[[${i}]]</a></li>
+				<li th:if="${endPage<totalpage}"><a th:href="@{/goods/list(page=${endPage+1})}">&raquo;</a></li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>

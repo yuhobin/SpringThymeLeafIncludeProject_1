@@ -51,7 +51,7 @@ public class FoodServiceImpl implements FoodService{
 			endPage=totalpage;
 		int[] pages = {page, totalpage, startPage, endPage};
 		
-		return null;
+		return pages;
 	}
 	
 	
